@@ -326,6 +326,7 @@ set(PRIVATE_HDRS
 # -DCORAL_BUILD_LIBRARY_SHARED=ON produce libcoral-subtitle.dylib (or .so/.dll).
 add_library(${CORAL_SUBTITLE_TARGET} ${PUBLIC_HDRS} ${PRIVATE_HDRS} ${SRCS})
 set_target_properties(${CORAL_SUBTITLE_TARGET} PROPERTIES OUTPUT_NAME coral-subtitle)
+add_library(coral-subtitle ALIAS ${CORAL_SUBTITLE_TARGET})
 set_target_properties(${CORAL_SUBTITLE_TARGET} PROPERTIES FOLDER Libs)
 
 target_include_directories(${CORAL_SUBTITLE_TARGET}
