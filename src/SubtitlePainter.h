@@ -17,11 +17,11 @@
 #ifndef CORAL_SUBTITLE_SUBTITLE_PAINTER_H
 #define CORAL_SUBTITLE_SUBTITLE_PAINTER_H
 
-#include <subtitle/SubtitleStyle.h>
+#include <coral/subtitle/SubtitleStyle.h>
 
-#include <extractor/text/Cue.h>
+#include <coral/extractor/text/Cue.h>
 
-#include <graphics/Color.h>
+#include <coral/graphics/Color.h>
 
 #include <cstdint>
 #include <memory>

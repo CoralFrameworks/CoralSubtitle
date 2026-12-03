@@ -17,8 +17,8 @@
 #ifndef CORAL_SUBTITLE_TEXT_LAYOUT_H
 #define CORAL_SUBTITLE_TEXT_LAYOUT_H
 
-#include <subtitle/HorizontalTextLayout.h>
-#include <subtitle/VerticalTextLayout.h>
+#include <coral/subtitle/HorizontalTextLayout.h>
+#include <coral/subtitle/VerticalTextLayout.h>
 
 #include <string>
 #include <string_view>

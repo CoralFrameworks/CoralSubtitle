@@ -16,14 +16,14 @@
 
 #include "HorizontalCuePainter.h"
 
-#include <graphics/Canvas.h>
-#include <graphics/Font.h>
-#include <graphics/FontManager.h>
-#include <graphics/FontStyle.h>
-#include <graphics/Paint.h>
-#include <graphics/TextBlob.h>
+#include <coral/graphics/Canvas.h>
+#include <coral/graphics/Font.h>
+#include <coral/graphics/FontManager.h>
+#include <coral/graphics/FontStyle.h>
+#include <coral/graphics/Paint.h>
+#include <coral/graphics/TextBlob.h>
 
-#include <geometry/Matrix.h>
+#include <coral/geometry/Matrix.h>
 
 #include "Utf8.h"
 

@@ -14,22 +14,22 @@
  * limitations under the License.
  */
 
-#include <subtitle/SubtitleRenderer.h>
+#include <coral/subtitle/SubtitleRenderer.h>
 
 #include "CueLayout.h"
 #include "HorizontalCuePainter.h"
 #include "SubtitlePainter.h"
 #include "VerticalCuePainter.h"
 
-#include <graphics/Bitmap.h>
-#include <graphics/Canvas.h>
-#include <graphics/Data.h>
-#include <graphics/Font.h>
-#include <graphics/FontManager.h>
-#include <graphics/FontStyle.h>
-#include <graphics/Image.h>
-#include <graphics/Paint.h>
-#include <graphics/Pixmap.h>
+#include <coral/graphics/Bitmap.h>
+#include <coral/graphics/Canvas.h>
+#include <coral/graphics/Data.h>
+#include <coral/graphics/Font.h>
+#include <coral/graphics/FontManager.h>
+#include <coral/graphics/FontStyle.h>
+#include <coral/graphics/Image.h>
+#include <coral/graphics/Paint.h>
+#include <coral/graphics/Pixmap.h>
 
 #include <minilog/log.h>
 

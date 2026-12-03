@@ -18,11 +18,11 @@
 
 #include <algorithm>
 
-#include <graphics/Canvas.h>
-#include <graphics/Color.h>
-#include <graphics/Font.h>
-#include <graphics/Paint.h>
-#include <graphics/TextBlob.h>
+#include <coral/graphics/Canvas.h>
+#include <coral/graphics/Color.h>
+#include <coral/graphics/Font.h>
+#include <coral/graphics/Paint.h>
+#include <coral/graphics/TextBlob.h>
 
 namespace coral {
 namespace detail {

@@ -14,10 +14,10 @@
  * limitations under the License.
  */
 
-#include <subtitle/SubtitleResources.h>
+#include <coral/subtitle/SubtitleResources.h>
 
-#include <graphics/Data.h>
-#include <graphics/Image.h>
+#include <coral/graphics/Data.h>
+#include <coral/graphics/Image.h>
 
 #include <fstream>
 #include <iterator>

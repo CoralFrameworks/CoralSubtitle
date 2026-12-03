@@ -16,9 +16,9 @@
 
 #include "CueLayout.h"
 
-#include <subtitle/TextLayout.h>
+#include <coral/subtitle/TextLayout.h>
 
-#include <graphics/Font.h>
+#include <coral/graphics/Font.h>
 
 #include <algorithm>
 #include <cmath>

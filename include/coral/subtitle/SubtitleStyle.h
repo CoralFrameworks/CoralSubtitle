@@ -17,7 +17,7 @@
 #ifndef CORAL_SUBTITLE_STYLE_H
 #define CORAL_SUBTITLE_STYLE_H
 
-#include <graphics/Bitmap.h>
+#include <coral/graphics/Bitmap.h>
 
 #include <memory>
 #include <string>
