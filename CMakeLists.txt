@@ -65,8 +65,6 @@ function(coralsubtitle_apply_build_settings)
     endif ()
   endif ()
 
-  # Windows: generate the .def that makes a DLL import library. CL.EXE does not produce one from
-  # __declspec(dllexport) alone in every configuration.
   if (WIN32)
     set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON PARENT_SCOPE)
   endif ()
@@ -74,26 +72,28 @@ function(coralsubtitle_apply_build_settings)
   set(CMAKE_CXX_STANDARD 20 PARENT_SCOPE)
   set(CMAKE_CXX_STANDARD_REQUIRED ON PARENT_SCOPE)
 
+  # Accumulate every platform addition locally and publish CMAKE_CXX_FLAGS once. A variable set with
+  # PARENT_SCOPE is not updated in this scope, so reading CMAKE_CXX_FLAGS back after one of those calls
+  # silently discarded the flags that had just been added.
+  set(_coral_cxx_flags "${CMAKE_CXX_FLAGS}")
+
   if (MSVC)
-    # The project builds with C++20 (set above); keep the historical /W0 and the __cplusplus value
-    # that libraries such as nlohmann/json check.
-    set(CMAKE_CXX_FLAGS
-        "${CMAKE_CXX_FLAGS} /W0 /Zc:__cplusplus"
-        PARENT_SCOPE)
+    string(APPEND _coral_cxx_flags " /W0 /Zc:__cplusplus")
   else ()
-    set(CMAKE_CXX_FLAGS
-        "${CMAKE_CXX_FLAGS} -fstrict-aliasing -Wno-unknown-pragmas -Wno-unused-function -Wno-deprecated-declarations"
-        PARENT_SCOPE)
+    string(APPEND _coral_cxx_flags
+        " -fstrict-aliasing -Wno-unknown-pragmas -Wno-unused-function -Wno-deprecated-declarations")
     if (APPLE)
-      # The platform headers are full of nullability annotations that the C++ mode does not need, and
-      # the Objective-C++ translation units of the dependencies compile with the same warning set.
-      set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-nullability-extension" PARENT_SCOPE)
-      set(CMAKE_OBJCXX_FLAGS "${CMAKE_CXX_FLAGS}" PARENT_SCOPE)
+      string(APPEND _coral_cxx_flags " -Wno-nullability-extension")
     endif ()
   endif ()
 
   if (WIN32)
-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -D_USE_MATH_DEFINES=1" PARENT_SCOPE)
+    string(APPEND _coral_cxx_flags " -D_USE_MATH_DEFINES=1")
+  endif ()
+
+  set(CMAKE_CXX_FLAGS "${_coral_cxx_flags}" PARENT_SCOPE)
+  if (APPLE)
+    set(CMAKE_OBJCXX_FLAGS "${_coral_cxx_flags}" PARENT_SCOPE)
   endif ()
 endfunction()
 
@@ -287,7 +287,7 @@ endif ()
 # ==================================================================================================
 # The target is named `subtitle`, which is what the rest of Coral links; the artifact is named
 # `coral-subtitle` so the installed library is libcoral-subtitle.a (or .so/.dylib/.dll).
-set(CORAL_SUBTITLE_TARGET subtitle)
+set(CORAL_SUBTITLE_TARGET coral-subtitle)
 set(CORAL_SUBTITLE_PUBLIC_HDR_DIR ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 set(PUBLIC_HDRS
@@ -327,7 +327,6 @@ set(PRIVATE_HDRS
 # -DCORAL_BUILD_LIBRARY_SHARED=ON produce libcoral-subtitle.dylib (or .so/.dll).
 add_library(${CORAL_SUBTITLE_TARGET} ${CORAL_SUBTITLE_LIBRARY_TYPE} ${PUBLIC_HDRS} ${PRIVATE_HDRS} ${SRCS})
 set_target_properties(${CORAL_SUBTITLE_TARGET} PROPERTIES OUTPUT_NAME coral-subtitle)
-add_library(coral-subtitle ALIAS ${CORAL_SUBTITLE_TARGET})
 set_target_properties(${CORAL_SUBTITLE_TARGET} PROPERTIES FOLDER Libs)
 
 target_include_directories(${CORAL_SUBTITLE_TARGET}

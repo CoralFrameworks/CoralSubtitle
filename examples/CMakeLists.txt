@@ -52,7 +52,7 @@ if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
 endif ()
 
 add_executable(subtitle_render_demo subtitle_render_demo.cpp)
-target_link_libraries(subtitle_render_demo PRIVATE subtitle)
+target_link_libraries(subtitle_render_demo PRIVATE coral-subtitle)
 set_target_properties(subtitle_render_demo PROPERTIES FOLDER Examples)
 
 if (APPLE)
