@@ -14,11 +14,11 @@
  * limitations under the License.
  */
 
-#include <subtitle/HorizontalTextLayout.h>
+#include <coral/subtitle/HorizontalTextLayout.h>
 
 #include "Utf8.h"
 
-#include <graphics/Font.h>
+#include <coral/graphics/Font.h>
 
 #include <algorithm>
 #include <cstdint>

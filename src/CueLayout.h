@@ -17,10 +17,10 @@
 #ifndef CORAL_SUBTITLE_CUE_LAYOUT_H
 #define CORAL_SUBTITLE_CUE_LAYOUT_H
 
-#include <subtitle/SubtitleStyle.h>
+#include <coral/subtitle/SubtitleStyle.h>
 
-#include <extractor/text/Cue.h>
-#include <extractor/text/CueGroup.h>
+#include <coral/extractor/text/Cue.h>
+#include <coral/extractor/text/CueGroup.h>
 
 #include <cstddef>
 #include <cstdint>

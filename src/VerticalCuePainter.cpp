@@ -18,17 +18,17 @@
 
 #include "Utf8.h"
 
-#include <subtitle/TextLayout.h>
-#include <subtitle/VerticalTextLayout.h>
+#include <coral/subtitle/TextLayout.h>
+#include <coral/subtitle/VerticalTextLayout.h>
 
-#include <graphics/Canvas.h>
-#include <graphics/Font.h>
-#include <graphics/FontManager.h>
-#include <graphics/FontStyle.h>
-#include <graphics/Paint.h>
-#include <graphics/TextBlob.h>
+#include <coral/graphics/Canvas.h>
+#include <coral/graphics/Font.h>
+#include <coral/graphics/FontManager.h>
+#include <coral/graphics/FontStyle.h>
+#include <coral/graphics/Paint.h>
+#include <coral/graphics/TextBlob.h>
 
-#include <geometry/Matrix.h>
+#include <coral/geometry/Matrix.h>
 
 #include <algorithm>
 #include <cmath>

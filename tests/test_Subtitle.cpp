@@ -22,18 +22,18 @@
 //  unchanged group, and the two layout helpers wrap and fit text without a canvas.
 // =============================================================
 
-#include <subtitle/HorizontalTextLayout.h>
-#include <subtitle/SubtitleRenderer.h>
-#include <subtitle/SubtitleStyle.h>
-#include <subtitle/VerticalTextLayout.h>
+#include <coral/subtitle/HorizontalTextLayout.h>
+#include <coral/subtitle/SubtitleRenderer.h>
+#include <coral/subtitle/SubtitleStyle.h>
+#include <coral/subtitle/VerticalTextLayout.h>
 
-#include <graphics/Bitmap.h>
-#include <graphics/Font.h>
-#include <graphics/FontManager.h>
-#include <graphics/Pixmap.h>
+#include <coral/graphics/Bitmap.h>
+#include <coral/graphics/Font.h>
+#include <coral/graphics/FontManager.h>
+#include <coral/graphics/Pixmap.h>
 
-#include <extractor/text/Cue.h>
-#include <extractor/text/CueGroup.h>
+#include <coral/extractor/text/Cue.h>
+#include <coral/extractor/text/CueGroup.h>
 
 #include <gtest/gtest.h>
 

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include <subtitle/VerticalTextLayout.h>
+#include <coral/subtitle/VerticalTextLayout.h>
 
 #include <algorithm>
 #include <cmath>

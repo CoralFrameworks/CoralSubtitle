@@ -6,7 +6,7 @@
 # it does not depend on Playback, Compose or UI.
 #
 # The repository is both a standalone project and the source of the `subtitle` library an application
-# links. The public headers live in include/subtitle/ (included as <subtitle/...>), the implementation
+# links. The public headers live in include/coral/subtitle/ (included as <coral/subtitle/...>), the implementation
 # in src/. CoralAudio keeps its public headers under coral/audio/; this framework keeps the
 # `subtitle/` prefix its consumers already compile against.
 #
@@ -97,16 +97,30 @@ function(coralsubtitle_apply_build_settings)
   endif ()
 endfunction()
 
-coralsubtitle_apply_build_settings()
-
 # `subtitle` is one target; this switch decides whether it is libcoral-subtitle.a or
 # libcoral-subtitle.so (libcoral-subtitle.dylib on macOS, coral-subtitle.dll on Windows). A shared
 # CoralSubtitle links the framework's static dependencies, so they have to be position independent as
 # well; the setting is applied before they are added.
-option(BUILD_SHARED_LIBS "Build the CoralSubtitle library as a shared library" OFF)
-if (BUILD_SHARED_LIBS)
+#
+# The option has the same name, default and meaning in every Coral framework, and a top-level project
+# sets it once. It is declared before `coralsubtitle_apply_build_settings()` because the shared build
+# needs one heap: with the static CRT every module gets its own, and a string built in the library and
+# destroyed in the program trips the debug heap.
+option(CORAL_BUILD_LIBRARY_SHARED "Build the CoralSubtitle library as a shared library" OFF)
+if (CORAL_BUILD_LIBRARY_SHARED)
   set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+  set(BUILD_SHARED_LIBS ON)
+  if (MSVC)
+    set(USE_STATIC_CRT OFF CACHE BOOL "Link against the static runtime libraries." FORCE)
+    message(STATUS "CoralSubtitle: shared build; using the dynamic CRT (USE_STATIC_CRT forced OFF)")
+  endif ()
+  # The library lands in `lib` and the programs that link it in `bin`.
+  set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib")
+  set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib")
 endif ()
+
+coralsubtitle_apply_build_settings()
 
 # Indicates whether CoralSubtitle is a standalone project.
 if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
@@ -213,7 +227,7 @@ if (CORAL_SUBTITLE_TOP_LEVEL)
   set(MINILOG_BUILD_TESTS OFF)
 endif ()
 
-if (NOT TARGET utils)
+if (NOT TARGET coral-core AND NOT TARGET utils)
   if (DEFINED CORAL_CORE_DIR AND EXISTS "${CORAL_CORE_DIR}/CMakeLists.txt")
     add_subdirectory("${CORAL_CORE_DIR}" "${CMAKE_BINARY_DIR}/coral-core")
   elseif (EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/external/CoralCore/CMakeLists.txt")
@@ -229,7 +243,7 @@ if (NOT TARGET utils)
 endif ()
 
 # CoralMedia provides `extractor`: the cue model (AVCue/AVCueGroup) and the subtitle parsers.
-if (NOT TARGET extractor)
+if (NOT TARGET coral-media AND NOT TARGET extractor)
   if (DEFINED CORAL_MEDIA_DIR AND EXISTS "${CORAL_MEDIA_DIR}/CMakeLists.txt")
     add_subdirectory("${CORAL_MEDIA_DIR}" "${CMAKE_BINARY_DIR}/coral-media")
   elseif (EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/external/CoralMedia/CMakeLists.txt")
@@ -245,7 +259,7 @@ if (NOT TARGET extractor)
 endif ()
 
 # CoralGraphics provides `graphics`: the Canvas, Bitmap, Font and Typeface the renderer draws with.
-if (NOT TARGET graphics)
+if (NOT TARGET coral-graphics AND NOT TARGET graphics)
   if (DEFINED CORAL_GRAPHICS_DIR AND EXISTS "${CORAL_GRAPHICS_DIR}/CMakeLists.txt")
     add_subdirectory("${CORAL_GRAPHICS_DIR}" "${CMAKE_BINARY_DIR}/coral-graphics")
   elseif (EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/external/CoralGraphics/CMakeLists.txt")
@@ -276,12 +290,12 @@ set(CORAL_SUBTITLE_TARGET subtitle)
 set(CORAL_SUBTITLE_PUBLIC_HDR_DIR ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 set(PUBLIC_HDRS
-    include/subtitle/HorizontalTextLayout.h
-    include/subtitle/SubtitleRenderer.h
-    include/subtitle/SubtitleResources.h
-    include/subtitle/SubtitleStyle.h
-    include/subtitle/TextLayout.h
-    include/subtitle/VerticalTextLayout.h
+    include/coral/subtitle/HorizontalTextLayout.h
+    include/coral/subtitle/SubtitleRenderer.h
+    include/coral/subtitle/SubtitleResources.h
+    include/coral/subtitle/SubtitleStyle.h
+    include/coral/subtitle/TextLayout.h
+    include/coral/subtitle/VerticalTextLayout.h
 )
 
 set(SRCS
@@ -308,8 +322,8 @@ set(PRIVATE_HDRS
 # "Utf8.h" from src/, so the directory itself is on the private include path; the public headers are
 # included as <subtitle/...> and stay the only header path a client gets.
 #
-# No STATIC keyword: BUILD_SHARED_LIBS decides the artifact, which is what lets
-# -DBUILD_SHARED_LIBS=ON produce libcoral-subtitle.dylib (or .so/.dll).
+# No STATIC keyword: CORAL_BUILD_LIBRARY_SHARED decides the artifact, which is what lets
+# -DCORAL_BUILD_LIBRARY_SHARED=ON produce libcoral-subtitle.dylib (or .so/.dll).
 add_library(${CORAL_SUBTITLE_TARGET} ${PUBLIC_HDRS} ${PRIVATE_HDRS} ${SRCS})
 set_target_properties(${CORAL_SUBTITLE_TARGET} PROPERTIES OUTPUT_NAME coral-subtitle)
 set_target_properties(${CORAL_SUBTITLE_TARGET} PROPERTIES FOLDER Libs)
@@ -323,8 +337,8 @@ target_include_directories(${CORAL_SUBTITLE_TARGET}
 # ==================================================================================================
 # `extractor` brings the cue model and the parsers, `graphics` the Canvas and the font stack, and
 # `minilog` only records diagnostics from the renderer, so it stays private.
-target_link_libraries(${CORAL_SUBTITLE_TARGET} PUBLIC extractor)
-target_link_libraries(${CORAL_SUBTITLE_TARGET} PUBLIC graphics)
+target_link_libraries(${CORAL_SUBTITLE_TARGET} PUBLIC coral-media)
+target_link_libraries(${CORAL_SUBTITLE_TARGET} PUBLIC coral-graphics)
 target_link_libraries(${CORAL_SUBTITLE_TARGET} PRIVATE minilog)
 
 # ==================================================================================================
@@ -334,9 +348,9 @@ target_link_libraries(${CORAL_SUBTITLE_TARGET} PRIVATE minilog)
 install(TARGETS ${CORAL_SUBTITLE_TARGET}
     ARCHIVE DESTINATION lib
     LIBRARY DESTINATION lib
-    RUNTIME DESTINATION bin)
+    RUNTIME DESTINATION lib)
 # The public headers are included as <subtitle/...>, so `subtitle/` is what goes under include/.
-install(DIRECTORY ${CORAL_SUBTITLE_PUBLIC_HDR_DIR}/subtitle DESTINATION include)
+install(DIRECTORY ${CORAL_SUBTITLE_PUBLIC_HDR_DIR}/coral/subtitle DESTINATION include/coral)
 
 # ==================================================================================================
 # Tests

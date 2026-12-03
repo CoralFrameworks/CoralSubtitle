@@ -50,29 +50,29 @@
 //  the window instead. --verify is what a build machine runs, because it needs no display.
 // =============================================================
 
-#include <subtitle/SubtitleRenderer.h>
-#include <subtitle/SubtitleStyle.h>
+#include <coral/subtitle/SubtitleRenderer.h>
+#include <coral/subtitle/SubtitleStyle.h>
 
-#include <extractor/text/Cue.h>
-#include <extractor/text/CueGroup.h>
-#include <extractor/text/CuesWithTiming.h>
-#include <extractor/text/DefaultSubtitleParserFactory.h>
-#include <extractor/text/SubtitleParser.h>
+#include <coral/extractor/text/Cue.h>
+#include <coral/extractor/text/CueGroup.h>
+#include <coral/extractor/text/CuesWithTiming.h>
+#include <coral/extractor/text/DefaultSubtitleParserFactory.h>
+#include <coral/extractor/text/SubtitleParser.h>
 
-#include <media/Definitions.h>
-#include <media/Format.h>
-#include <media/Types.h>
+#include <coral/media/Definitions.h>
+#include <coral/media/Format.h>
+#include <coral/media/Types.h>
 
-#include <graphics/Bitmap.h>
-#include <graphics/Canvas.h>
-#include <graphics/Color.h>
-#include <graphics/Data.h>
-#include <graphics/Image.h>
-#include <graphics/ImageCodec.h>
-#include <graphics/Paint.h>
-#include <graphics/Pixmap.h>
+#include <coral/graphics/Bitmap.h>
+#include <coral/graphics/Canvas.h>
+#include <coral/graphics/Color.h>
+#include <coral/graphics/Data.h>
+#include <coral/graphics/Image.h>
+#include <coral/graphics/ImageCodec.h>
+#include <coral/graphics/Paint.h>
+#include <coral/graphics/Pixmap.h>
 
-#include <geometry/Rect.h>
+#include <coral/geometry/Rect.h>
 
 #if defined(__APPLE__)
 #include "platform/mac/SubtitleDemoWindow.h"

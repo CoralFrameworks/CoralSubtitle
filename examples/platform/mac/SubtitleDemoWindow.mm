@@ -36,8 +36,8 @@
 
 #include "SubtitleDemoWindow.h"
 
-#include <graphics/Bitmap.h>
-#include <graphics/Pixmap.h>
+#include <coral/graphics/Bitmap.h>
+#include <coral/graphics/Pixmap.h>
 
 #include <cstring>
 
