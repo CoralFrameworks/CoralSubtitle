@@ -350,7 +350,7 @@ target_link_libraries(${CORAL_SUBTITLE_TARGET} PRIVATE minilog)
 install(TARGETS ${CORAL_SUBTITLE_TARGET}
     ARCHIVE DESTINATION lib
     LIBRARY DESTINATION lib
-    RUNTIME DESTINATION lib)
+    RUNTIME DESTINATION bin)
 # The public headers are included as <subtitle/...>, so `subtitle/` is what goes under include/.
 install(DIRECTORY ${CORAL_SUBTITLE_PUBLIC_HDR_DIR}/coral/subtitle DESTINATION include/coral)
 
