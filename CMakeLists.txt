@@ -107,9 +107,10 @@ endfunction()
 # needs one heap: with the static CRT every module gets its own, and a string built in the library and
 # destroyed in the program trips the debug heap.
 option(CORAL_BUILD_LIBRARY_SHARED "Build the CoralSubtitle library as a shared library" OFF)
+set(CORAL_SUBTITLE_LIBRARY_TYPE STATIC)
 if (CORAL_BUILD_LIBRARY_SHARED)
   set(CMAKE_POSITION_INDEPENDENT_CODE ON)
-  set(BUILD_SHARED_LIBS ON)
+  set(CORAL_SUBTITLE_LIBRARY_TYPE SHARED)
   if (MSVC)
     set(USE_STATIC_CRT OFF CACHE BOOL "Link against the static runtime libraries." FORCE)
     message(STATUS "CoralSubtitle: shared build; using the dynamic CRT (USE_STATIC_CRT forced OFF)")
@@ -324,7 +325,7 @@ set(PRIVATE_HDRS
 #
 # No STATIC keyword: CORAL_BUILD_LIBRARY_SHARED decides the artifact, which is what lets
 # -DCORAL_BUILD_LIBRARY_SHARED=ON produce libcoral-subtitle.dylib (or .so/.dll).
-add_library(${CORAL_SUBTITLE_TARGET} ${PUBLIC_HDRS} ${PRIVATE_HDRS} ${SRCS})
+add_library(${CORAL_SUBTITLE_TARGET} ${CORAL_SUBTITLE_LIBRARY_TYPE} ${PUBLIC_HDRS} ${PRIVATE_HDRS} ${SRCS})
 set_target_properties(${CORAL_SUBTITLE_TARGET} PROPERTIES OUTPUT_NAME coral-subtitle)
 add_library(coral-subtitle ALIAS ${CORAL_SUBTITLE_TARGET})
 set_target_properties(${CORAL_SUBTITLE_TARGET} PROPERTIES FOLDER Libs)
